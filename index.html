@@ -119,9 +119,46 @@ section{padding-block:clamp(70px,10vw,140px) 0}
 .row:hover .go b{transform:rotate(45deg);background:var(--g);color:var(--ink);border-color:var(--g)}
 .row .stk a{display:block}
 .row .stk{display:grid;gap:4px;justify-self:end;text-align:right}
-.row .ap{display:flex;gap:16px;align-items:center}.row .ap img{width:56px;height:56px;object-fit:cover;border-radius:14px;border:var(--b);flex:none;background:var(--paper2)}
+.row .ap{display:flex;gap:16px;align-items:center}.row .ap img{width:56px;height:56px;border-radius:14px;border:var(--b);flex:none;background:var(--paper2)}
 .row .sub{font:500 12px var(--m);color:var(--mute);margin-top:6px;letter-spacing:.02em}.row:hover .sub{color:var(--g)}
 .row h3{font-size:clamp(1.4rem,2.6vw,2.3rem)}
+
+/* stack v2 */
+.core{border:var(--b);background:var(--ink);color:var(--paper);padding:clamp(22px,3vw,36px);box-shadow:8px 8px 0 var(--g);margin-bottom:28px}
+.core .lab{color:var(--g)}
+.coreline{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin-top:14px;font:700 clamp(1.6rem,4.4vw,3.6rem)/1.05 var(--d);letter-spacing:-.05em}
+.coreline i{font-style:normal;color:var(--g);font-weight:400}
+.scgrid{display:grid;grid-template-columns:repeat(3,1fr);border:var(--b);background:#fbf9f3}
+.sc{padding:clamp(22px,2.4vw,32px);border-right:var(--b);border-bottom:var(--b);display:flex;flex-direction:column;gap:14px;transition:background .25s}
+.sc:nth-child(3n){border-right:0}.sc:nth-last-child(-n+3){border-bottom:0}
+.sc:hover{background:rgba(61,220,132,.12)}
+.sc-h{display:flex;justify-content:space-between}.sc-h .lab,.sc-h .cnt{font:500 12px var(--m);color:var(--mute)}
+.sc h3{font:700 clamp(1.5rem,2.4vw,2.1rem)/1 var(--d);letter-spacing:-.045em}
+.sc .chips span{font-size:13.5px;padding:5px 11px}
+@media(max-width:960px){.scgrid{grid-template-columns:1fr}.sc{border-right:0!important;border-bottom:var(--b)!important}.sc:last-child{border-bottom:0!important}}
+/* extras */
+.row[hidden]{display:none}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.fc{font:500 12.5px var(--m);text-transform:uppercase;letter-spacing:.05em;padding:8px 14px;border:var(--b);border-radius:999px;background:var(--paper);color:var(--ink);cursor:pointer;transition:.2s}
+.fc:hover{background:var(--paper2)}.fc.on{background:var(--ink);color:var(--paper);box-shadow:3px 3px 0 var(--g)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);border:var(--b);margin-top:44px;background:#fbf9f3}
+.facts div{padding:16px 20px;border-right:var(--b);border-bottom:var(--b);display:flex;flex-direction:column;gap:4px}
+.facts div:nth-child(3n){border-right:0}.facts div:nth-last-child(-n+3){border-bottom:0}
+.facts .lab{color:var(--mute)}.facts b{font:600 1.1rem var(--d);letter-spacing:-.02em}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pc{border:var(--b);background:#fbf9f3;padding:26px;display:flex;flex-direction:column;gap:12px;box-shadow:5px 5px 0 var(--ink);transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s}
+.pc:hover{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink);background:var(--g)}
+.pc .pn{font:500 12px var(--m);color:var(--mute)}.pc:hover .pn{color:var(--ink)}
+.pc h3{font:700 clamp(1.3rem,2vw,1.7rem)/1.05 var(--d);letter-spacing:-.04em}
+.pc p{color:#34332d;flex:1}.pc:hover p{color:var(--ink)}
+.pc .tg{display:flex;gap:6px;flex-wrap:wrap}.pc .tg span{font:500 11px var(--m);border:1px solid currentColor;border-radius:999px;padding:2px 9px;opacity:.75}
+.more{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.mc{border:var(--b);padding:26px;background:#fbf9f3}
+.mc h3{font:500 12px var(--m);letter-spacing:.12em;text-transform:uppercase;margin-bottom:16px;color:#14a653}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:14px;padding:6px 13px;border:1.5px solid var(--ink);border-radius:999px;transition:.2s}
+.chips span:hover{background:var(--ink);color:var(--paper);transform:translateY(-2px)}
+@media(max-width:960px){.facts{grid-template-columns:1fr 1fr}.facts div{border-right:var(--b)!important;border-bottom:var(--b)!important}.facts div:nth-child(2n){border-right:0!important}.facts div:nth-last-child(-n+2){border-bottom:0!important}.pgrid,.more{grid-template-columns:1fr}}
 /* gradle */
 .gradle{background:var(--ink);color:#d9dbd2;border:var(--b);box-shadow:8px 8px 0 var(--g);display:grid;grid-template-columns:repeat(2,1fr)}
 .gradle .bar2{grid-column:1/-1;padding:12px 20px;border-bottom:1px solid #2a2c26;font:500 12px var(--m);color:#85877c;display:flex;justify-content:space-between}
@@ -207,6 +244,7 @@ footer{padding-block:22px;display:flex;justify-content:space-between;gap:14px;fl
 <section id="about"><div class="wrap">
   <div class="sh"><span class="lab">01 / About</span><h2>Engineering that <em>holds up</em> in the field.</h2></div>
   <p class="state rv">Six years of production Android in Kotlin and Compose. <span>I lead a team of 7 on architecture, reviews and delivery, and ship my own apps on the side.</span></p>
+  <div class="facts rv"><div><span class="lab">Role</span><b>Lead Android Engineer</b></div><div><span class="lab">Focus</span><b>Kotlin, Compose, KMP, SDKs</b></div><div><span class="lab">Based in</span><b>Gurugram, India</b></div><div><span class="lab">Writing</span><b>Medium</b></div><div><span class="lab">Certified</span><b>Kotlin Coroutines</b></div><div><span class="lab">Open to</span><b>Senior · Staff · Lead</b></div></div>
   <div class="two">
     <p class="rv">I enjoy the whole path from idea to release: <b>architecture, code reviews, mentoring, performance and security</b>. Outside work I design, build and publish my own Android apps, from an offline Delhi Metro guide and a Quran and prayer times companion to a private on-device AI chat.</p>
     <p class="rv" style="--dl:.08s">I care about apps that start fast, stay stable and look considered, and I like tooling that makes the next migration or release easier. I write about what I learn on Medium.</p>
@@ -216,7 +254,7 @@ footer{padding-block:22px;display:flex;justify-content:space-between;gap:14px;fl
 <section id="numbers"><div class="wrap">
   <div class="sh"><span class="lab">02 / Numbers</span><h2>Receipts, not <em>adjectives.</em></h2></div>
   <div class="nums">
-    <div class="num hi rv"><div class="lab"><span>Google Play</span><span>↗</span></div><div><div class="n"><span data-count="14" data-suf="">14</span></div><p>Android apps designed, built and published</p></div></div>
+    <div class="num hi rv"><div class="lab"><span>Google Play</span><span>↗</span></div><div><div class="n"><span data-count="19" data-suf="">19</span></div><p>Android apps designed, built and published</p></div></div>
     <div class="num  rv" style="--dl:.05s"><div class="lab"><span>Shipped</span><span>↗</span></div><div><div class="n"><span data-count="30" data-suf="">30</span><small>+</small></div><p>Android apps shipped, from a founding-engineer role to today</p></div></div>
     <div class="num  rv" style="--dl:.1s"><div class="lab"><span>Leadership</span><span>↗</span></div><div><div class="n"><span data-count="7" data-suf="">7</span></div><p>engineers led on architecture, reviews and delivery</p></div></div>
     <div class="num  rv"><div class="lab"><span>Experience</span><span>↗</span></div><div><div class="n"><span data-count="6" data-suf="">6</span><small>+ yrs</small></div><p>of production Android in Kotlin and Jetpack Compose</p></div></div>
@@ -261,74 +299,64 @@ footer{padding-block:22px;display:flex;justify-content:space-between;gap:14px;fl
   </div>
 </div></section>
 
+<section id="principles"><div class="wrap">
+  <div class="sh"><span class="lab">04 / Principles</span><h2>How I <em>work.</em></h2></div>
+  <div class="pgrid">
+    <div class="pc rv"><span class="pn">01</span><h3>Ship small, ship often</h3><p>Focused releases beat big-bang rewrites, and make every change easier to verify.</p><div class="tg"><span>Fastlane</span><span>CI/CD</span></div></div>
+    <div class="pc rv" style="--dl:.05s"><span class="pn">02</span><h3>Performance is a feature</h3><p>Fast starts, smooth scrolling and low crash rates are designed in, then measured.</p><div class="tg"><span>Perfetto</span><span>Crashlytics</span></div></div>
+    <div class="pc rv" style="--dl:.1s"><span class="pn">03</span><h3>Secure by default</h3><p>Threat-model early and harden the app before an audit asks for it.</p><div class="tg"><span>OWASP</span><span>Play Integrity</span></div></div>
+    <div class="pc rv"><span class="pn">04</span><h3>Leave the codebase better</h3><p>Clean architecture, clear modules and reviews that teach as well as check.</p><div class="tg"><span>MVVM</span><span>Multi-module</span></div></div>
+    <div class="pc rv" style="--dl:.05s"><span class="pn">05</span><h3>Design with care</h3><p>Considered typography, spacing and motion, in both light and dark themes.</p><div class="tg"><span>Compose</span><span>Material</span></div></div>
+    <div class="pc rv" style="--dl:.1s"><span class="pn">06</span><h3>Keep learning</h3><p>Kotlin Multiplatform, on-device AI and AI-assisted development all earn a place in my toolbox.</p><div class="tg"><span>KMP</span><span>AI</span></div></div>
+  </div>
+</div></section>
+
 <section id="work"><div class="wrap">
-  <div class="sh"><span class="lab">04 / Apps</span><h2>14 apps, <em>live on Google Play.</em></h2></div>
+  <div class="sh"><span class="lab">05 / Apps</span><h2>19 apps, <em>live on Google Play.</em></h2></div>
+    <div class="filters rv" role="group" aria-label="Filter apps"><button class="fc on" data-f="all">All 19</button><button class="fc" data-f="tools">Utilities</button><button class="fc" data-f="ai">AI &amp; learning</button><button class="fc" data-f="well">Wellness</button><button class="fc" data-f="media">Music &amp; media</button><button class="fc" data-f="games">Games</button><button class="fc" data-f="life">Travel &amp; lifestyle</button></div>
   <div class="rows">
-    <a class="row lk rv" href="https://play.google.com/store/apps/details?id=com.azhar.composequotes" target="_blank" rel="noopener"><span class="i">01</span><div class="ap"><img src="https://play-lh.googleusercontent.com/_6kKtmqjrQuAi2oKA5zCBALjDkyPL3JAhvAdDGrDCYoEbVk-KHlrHos-LN8GFNnbL8YQ75G5ipyWCVQ5iHSXNQ=s128-rw" alt="" width="56" height="56" loading="lazy" onerror="this.style.visibility='hidden'"><div><h3>Quotely</h3><div class="sub">Quotes, Shayari Maker</div></div></div><p>13,000+ quotes and Hindi shayari, offline. Make quote cards and get a daily quote.</p><span class="go">Google Play <b>→</b></span></a>
-    <a class="row lk rv" href="https://play.google.com/store/apps/details?id=com.devbits.sillbook" target="_blank" rel="noopener"><span class="i">02</span><div class="ap"><img src="https://play-lh.googleusercontent.com/MSS7tKKfuHuNI4NBVETbJWlOpwYWEBVdocIhcIWU5EwcLcIpRwOF24PHvYfCWJRJFzWhWQeCr_ahzCT2LVSeLg=s128-rw" alt="" width="56" height="56" loading="lazy" onerror="this.style.visibility='hidden'"><div><h3>Sillbook</h3><div class="sub">Plant Care Journal</div></div></div><p>Watering reminders and a care diary for your houseplants. Free, no account.</p><span class="go">Google Play <b>→</b></span></a>
-    <a class="row lk rv" href="https://play.google.com/store/apps/details?id=com.devbits.carafe" target="_blank" rel="noopener"><span class="i">03</span><div class="ap"><img src="https://play-lh.googleusercontent.com/jTGcg3ahs4n6PVW0gM1UjJJZmdKNqv4x_vEGdAkDdYrr5xhjzyWMHrneq2Jj7CrMzKk0ak2aaMppQtpHQUpg=s128-rw" alt="" width="56" height="56" loading="lazy" onerror="this.style.visibility='hidden'"><div><h3>Carafe</h3><div class="sub">Calm Water Tracker</div></div></div><p>Calm, private water tracker with gentle reminders and one-tap logging. Offline.</p><span class="go">Google Play <b>→</b></span></a>
-    <a class="row lk rv" href="https://play.google.com/store/apps/details?id=com.devbits.proofcam" target="_blank" rel="noopener"><span class="i">04</span><div class="ap"><img src="https://play-lh.googleusercontent.com/u2gQ8Lr5xkYUHbnmmrfWTLlStkPOqBv1wmG5iLk12Q5Sf1JiC-B5uI-PXnzpjfSfsjsNnHVdT6FbRLfwKtm_Aw=s128-rw" alt="" width="56" height="56" loading="lazy" onerror="this.style.visibility='hidden'"><div><h3>ProofCam</h3><div class="sub">GPS Timestamp Camera</div></div></div><p>GPS timestamp camera with verified date, time, location and field work photo proof.</p><span class="go">Google Play <b>→</b></span></a>
-    <a class="row lk rv" href="https://play.google.com/store/apps/details?id=com.devbits.quickscanner" target="_blank" rel="noopener"><span class="i">05</span><div class="ap"><img src="https://play-lh.googleusercontent.com/HmI3a-5AL1A_MArI-3Yby0b6M3qO6L2du4QoN1s35XybzbLjcfFtRyCKl-gfuzzE2IZcFTnwHeV6-cwTB_FT3T4=s128-rw" alt="" width="56" height="56" loading="lazy" onerror="this.style.visibility='hidden'"><div><h3>Quick Scanner</h3><div class="sub">PDF Doc Scanner</div></div></div><p>Scan documents to PDF, extract text with OCR, e-sign and lock PDFs, scan QR codes.</p><span class="go">Google Play <b>→</b></span></a>
-    <a class="row lk rv" href="https://play.google.com/store/apps/details?id=com.azharcodewizard.hushmind" target="_blank" rel="noopener"><span class="i">06</span><div class="ap"><img src="https://play-lh.googleusercontent.com/s8n-6auM-OSVcQuzG3OSJ92T8SYEByGomi4ILpDxmDdps8CJzgLa1YxADbWQfHxFw9MsRsQ5JpogokOAR1_3gg=s128-rw" alt="" width="56" height="56" loading="lazy" onerror="this.style.visibility='hidden'"><div><h3>Hushmind</h3><div class="sub">Private AI Chat</div></div></div><p>On-device AI chat, image Q&amp;A and audio scribe. Nothing leaves your phone.</p><span class="go">Google Play <b>→</b></span></a>
-    <a class="row lk rv" href="https://play.google.com/store/apps/details?id=com.devbits.visualalgo" target="_blank" rel="noopener"><span class="i">07</span><div class="ap"><img src="https://play-lh.googleusercontent.com/hkHfTNqU8eLZpIUW9rVZ2PDGlbbV33o3Gubx22hqjwDSVoikMCkiTLm_Qd7-0Rtys9e0R_JXxt_ZLBRdud7TdA=s128-rw" alt="" width="56" height="56" loading="lazy" onerror="this.style.visibility='hidden'"><div><h3>VisualAlgo</h3><div class="sub">Learn DSA &amp; Code</div></div></div><p>Master 33+ algorithms and data structures with visual traces and an on-device IDE.</p><span class="go">Google Play <b>→</b></span></a>
-    <a class="row lk rv" href="https://play.google.com/store/apps/details?id=com.devbits.arrowpuzzle" target="_blank" rel="noopener"><span class="i">08</span><div class="ap"><img src="https://play-lh.googleusercontent.com/-9PAraYv1-ArnhBsMNQJUb7jbNkq8_csQe4hU-aDDl_rHdXGViLmj9SA5NtfMRK6XxgaAwQk0Uutm217OwIr=s128-rw" alt="" width="56" height="56" loading="lazy" onerror="this.style.visibility='hidden'"><div><h3>Arrow Escape</h3><div class="sub">Logic Puzzle</div></div></div><p>Tap the arrows in the right order to clear the maze. 100 levels, hints, offline.</p><span class="go">Google Play <b>→</b></span></a>
-    <a class="row lk rv" href="https://play.google.com/store/apps/details?id=com.devbits.learnenglish" target="_blank" rel="noopener"><span class="i">09</span><div class="ap"><img src="https://play-lh.googleusercontent.com/Joac5e_huUVzXII_Eg7N1T2ZJrZdDndMQtAwIs1HmwaGvJ8JFr9MGloakDqxZYvhKYy28o-vkZ5PYpJ1sjjqNg=s128-rw" alt="" width="56" height="56" loading="lazy" onerror="this.style.visibility='hidden'"><div><h3>Learn English</h3></div></div><p>Master English vocabulary, grammar and daily conversations with ease.</p><span class="go">Google Play <b>→</b></span></a>
-    <a class="row lk rv" href="https://play.google.com/store/apps/details?id=com.azhargames.shadowflight" target="_blank" rel="noopener"><span class="i">10</span><div class="ap"><img src="https://play-lh.googleusercontent.com/GhLCWFnJ0ol5tSSG3jIl6Fqw56WBisZubWgmWshygPgjb0pcPZ6fuZ8nmtUq5egVl9cyBJ9VikgOU4opGxTv6A=s128-rw" alt="" width="56" height="56" loading="lazy" onerror="this.style.visibility='hidden'"><div><h3>Shadow Flight</h3><div class="sub">Tap &amp; Fly Game</div></div></div><p>One-tap arcade flying game. Dodge shadow pillars and beat your high score.</p><span class="go">Google Play <b>→</b></span></a>
-    <a class="row lk rv" href="https://play.google.com/store/apps/details?id=com.azhar.devicestats" target="_blank" rel="noopener"><span class="i">11</span><div class="ap"><img src="https://play-lh.googleusercontent.com/bajXmLPp9CTCUxw2uBBfaRNdcnqd17377HHYUAlbptX46AkMqkRSNFy2KirtCNnhIfnlYGm97D3kcifb6ga_=s128-rw" alt="" width="56" height="56" loading="lazy" onerror="this.style.visibility='hidden'"><div><h3>Device Stats</h3><div class="sub">CPU &amp; Phone Info</div></div></div><p>Phone hardware info: live CPU speed, battery health, GPU, RAM, display and sensors.</p><span class="go">Google Play <b>→</b></span></a>
-    <a class="row lk rv" href="https://play.google.com/store/apps/details?id=com.devbits.fastzen" target="_blank" rel="noopener"><span class="i">12</span><div class="ap"><img src="https://play-lh.googleusercontent.com/YyuAyHM-MjYzi5sSDmMBOFw5SU0c1YQuzUKqmw1_B3d7-F46oMQfRn_m_wylpoQ3PpddStyYp4G0OcxU7Tgi=s128-rw" alt="" width="56" height="56" loading="lazy" onerror="this.style.visibility='hidden'"><div><h3>FastZen</h3><div class="sub">Intermittent Fasting</div></div></div><p>Mindful intermittent fasting, cellular metabolic stages and circadian rhythms.</p><span class="go">Google Play <b>→</b></span></a>
-    <a class="row lk rv" href="https://play.google.com/store/apps/details?id=com.delhimetro.ai" target="_blank" rel="noopener"><span class="i">13</span><div class="ap"><img src="https://play-lh.googleusercontent.com/Hy8kSn-cwjUAblUZi2WbRit0vrXvoeKeTJzRH9traBdQw5gUURni7nCciv0Ab2c7piSKl6mgO2hZNvgF9Wop=s128-rw" alt="" width="56" height="56" loading="lazy" onerror="this.style.visibility='hidden'"><div><h3>Delhi Metro</h3><div class="sub">Route, Fare &amp; Map</div></div></div><p>Offline Delhi Metro route, fare and map. Live tracking, ETAs, nearby stations.</p><span class="go">Google Play <b>→</b></span></a>
-    <a class="row lk rv" href="https://play.google.com/store/apps/details?id=com.azhar.ummah" target="_blank" rel="noopener"><span class="i">14</span><div class="ap"><img src="https://play-lh.googleusercontent.com/nHZaqp4f7_BtPj8s1h26MalweMxaSH61eznsiyn3Y73jrOmZufTm9banp7htk94WMmh4C0mz78LmtL3L-6yNKg=s128-rw" alt="" width="56" height="56" loading="lazy" onerror="this.style.visibility='hidden'"><div><h3>Ummah</h3><div class="sub">Quran &amp; Prayer Times</div></div></div><p>Accurate prayer times, azan, qibla compass, Holy Quran, duas and salah tracker.</p><span class="go">Google Play <b>→</b></span></a>
-    <a class="row lk rv" href="https://github.com/AzharCodeWizard/AILLMGallery" target="_blank" rel="noopener"><span class="i">15</span><div class="ap"><div><h3>AI LLM Gallery</h3><div class="sub">Open source</div></div></div><p>Run and compare on-device language models from a single gallery app.</p><span class="go">GitHub <b>→</b></span></a>
+    <a class="row lk rv" data-cat="media" href="https://play.google.com/store/apps/details?id=com.devbits.albumen" target="_blank" rel="noopener"><span class="i">01</span><div class="ap"><img src="https://play-lh.googleusercontent.com/pcsb/AEecphYHvaBqJPfVUD8sHUW19DP7DKswmqQpEcbbZkqx2llN3nbLyhsMaWe1c8thb-JmFwoVGQhqn8UXEXrkligx36Je9ub42ABq=s128-rw" alt="" width="56" height="56" loading="lazy" onerror="this.style.visibility='hidden'"><div><h3>Albumen</h3><div class="sub">Smart Photo Gallery</div></div></div><p>Private gallery: search, people and photo editing. No internet needed.</p><span class="go">Google Play <b>→</b></span></a>
+    <a class="row lk rv" data-cat="tools" href="https://play.google.com/store/apps/details?id=com.devbits.tickover" target="_blank" rel="noopener"><span class="i">02</span><div class="ap"><img src="https://play-lh.googleusercontent.com/pcsb/AEecphb1mOxqK33v9VnLk5fIqfjrmT9P5ADyrz5Hk4I4t4pMRjkk3_4yl7rwROILsRDv2rb9ZckatUyw2alAtUoQ59zrgnbuoXk=s128-rw" alt="" width="56" height="56" loading="lazy" onerror="this.style.visibility='hidden'"><div><h3>Tickover</h3><div class="sub">Subscription Tracker</div></div></div><p>Track subscriptions and bills. Reminders before you pay. Works offline.</p><span class="go">Google Play <b>→</b></span></a>
+    <a class="row lk rv" data-cat="media" href="https://play.google.com/store/apps/details?id=com.devbits.velour" target="_blank" rel="noopener"><span class="i">03</span><div class="ap"><img src="https://play-lh.googleusercontent.com/pcsb/AEecpha9-H5KF8RYSebrdT0MM24qkZx1lS7c_PFzVILu3Vl_rlhRNtvNSva2ALppXbctrtDgG_27aiHWVYOvoFbZeCd4u5ALQQ=s128-rw" alt="" width="56" height="56" loading="lazy" onerror="this.style.visibility='hidden'"><div><h3>Velour</h3><div class="sub">Music &amp; Video Player</div></div></div><p>Offline music and video player with lyrics, equalizer and subtitles.</p><span class="go">Google Play <b>→</b></span></a>
+    <a class="row lk rv" data-cat="media" href="https://play.google.com/store/apps/details?id=com.devbits.keyloom" target="_blank" rel="noopener"><span class="i">04</span><div class="ap"><img src="https://play-lh.googleusercontent.com/pcsb/AEecphYOOltMobHOhdzOVPtiZ9xiTLbkdHF4uegRuxpGzrUDmhL8MnaAcGp3DJkn-OMRL46y6KOAPMB6wgVCQUNLen2Ut73cJIw=s128-rw" alt="" width="56" height="56" loading="lazy" onerror="this.style.visibility='hidden'"><div><h3>Piano Studio</h3><div class="sub">Learn &amp; Play</div></div></div><p>Play realistic piano, learn with falling notes, sheet music, chords and MIDI.</p><span class="go">Google Play <b>→</b></span></a>
+    <a class="row lk rv" data-cat="games" href="https://play.google.com/store/apps/details?id=com.devbits.toprow" target="_blank" rel="noopener"><span class="i">05</span><div class="ap"><img src="https://play-lh.googleusercontent.com/pcsb/AEecphYgTiRs35ecRqdnN7nWQTgZGcOEV6mvuYU0D93tY4JRPtf_1t-XYKkpqGcWCeAl9QMMCGQfVGobK6GCLgRz980TknN47w=s128-rw" alt="" width="56" height="56" loading="lazy" onerror="this.style.visibility='hidden'"><div><h3>Toprow</h3><div class="sub">Tier List Maker</div></div></div><p>Tier lists, blind ranking and this-or-that. Film it. Works offline.</p><span class="go">Google Play <b>→</b></span></a>
+    <a class="row lk rv" data-cat="life" href="https://play.google.com/store/apps/details?id=com.azhar.composequotes" target="_blank" rel="noopener"><span class="i">06</span><div class="ap"><img src="https://play-lh.googleusercontent.com/eiIl2p31_CIvsP_74ZWUh3kBUyVl0vZ-Ywr2GauLYc3Qpr2kcugmECnKTKqo9tvkRBF_AG31g3aW8aCOMhxhSE4=s128-rw" alt="" width="56" height="56" loading="lazy" onerror="this.style.visibility='hidden'"><div><h3>Quotely</h3><div class="sub">Hindi Shayari, Quotes</div></div></div><p>13,000+ quotes and Hindi shayari, offline. Make quote cards and get a daily quote.</p><span class="go">Google Play <b>→</b></span></a>
+    <a class="row lk rv" data-cat="well" href="https://play.google.com/store/apps/details?id=com.devbits.sillbook" target="_blank" rel="noopener"><span class="i">07</span><div class="ap"><img src="https://play-lh.googleusercontent.com/uBfMI2YFk06iscNyzQulR_AYXbR1M4ihyrB2HDs2_0whlKHsvQP6QA5l0ed0CX2qJsXZdCir3WkIHGd9sddcOBg=s128-rw" alt="" width="56" height="56" loading="lazy" onerror="this.style.visibility='hidden'"><div><h3>Sillbook</h3><div class="sub">Plant Care Journal</div></div></div><p>Watering reminders and a care diary for your houseplants. Free, no account.</p><span class="go">Google Play <b>→</b></span></a>
+    <a class="row lk rv" data-cat="well" href="https://play.google.com/store/apps/details?id=com.devbits.carafe" target="_blank" rel="noopener"><span class="i">08</span><div class="ap"><img src="https://play-lh.googleusercontent.com/5RX7tx201HOWxX1xLdY3Q0NOf3rINPL6kMormHJM1Zx2vwfzy-TkcxE9Pw0mGJZiLqe6w7o9Gjku3IHNftRhH5c=s128-rw" alt="" width="56" height="56" loading="lazy" onerror="this.style.visibility='hidden'"><div><h3>Carafe</h3><div class="sub">Calm Water Tracker</div></div></div><p>Calm, private water tracker with gentle reminders and one-tap logging. Offline.</p><span class="go">Google Play <b>→</b></span></a>
+    <a class="row lk rv" data-cat="tools" href="https://play.google.com/store/apps/details?id=com.devbits.proofcam" target="_blank" rel="noopener"><span class="i">09</span><div class="ap"><img src="https://play-lh.googleusercontent.com/yyIvjCAw_YJFlwnx8Brs2OIC7JWKIyjlAvwmMis0sRTuhGcC5yEouUlURFq1Uy_LZO5PWCG7auHv6rpTiB13=s128-rw" alt="" width="56" height="56" loading="lazy" onerror="this.style.visibility='hidden'"><div><h3>ProofCam</h3><div class="sub">GPS Map &amp; Timestamp</div></div></div><p>GPS timestamp camera with verified date, time, location and field work photo proof.</p><span class="go">Google Play <b>→</b></span></a>
+    <a class="row lk rv" data-cat="tools" href="https://play.google.com/store/apps/details?id=com.devbits.quickscanner" target="_blank" rel="noopener"><span class="i">10</span><div class="ap"><img src="https://play-lh.googleusercontent.com/NvvwEg16sDqPvkxBv3-wIUPrRc5X0niB-yxOxw8GGI-kqru7BqEIZVl04pzrJnpbhOEFDJArD0jKhZ9YmqicsV8=s128-rw" alt="" width="56" height="56" loading="lazy" onerror="this.style.visibility='hidden'"><div><h3>Quick Scanner</h3><div class="sub">PDF Doc Scanner</div></div></div><p>Scan documents to PDF, extract text with OCR, e-sign and lock PDFs, scan QR codes.</p><span class="go">Google Play <b>→</b></span></a>
+    <a class="row lk rv" data-cat="ai" href="https://play.google.com/store/apps/details?id=com.azharcodewizard.hushmind" target="_blank" rel="noopener"><span class="i">11</span><div class="ap"><img src="https://play-lh.googleusercontent.com/y2t90vn5r8VKjtM6zvB9__u7Z70pFBEOGDJMUen-xUWEMLmOi8nX-qx0yeCROcApV0-AVoeMXFeDakNgFWwtvg=s128-rw" alt="" width="56" height="56" loading="lazy" onerror="this.style.visibility='hidden'"><div><h3>Hushmind</h3><div class="sub">Offline AI LLM Chat</div></div></div><p>On-device AI chat, image Q&amp;A and audio scribe. Nothing leaves your phone.</p><span class="go">Google Play <b>→</b></span></a>
+    <a class="row lk rv" data-cat="ai" href="https://play.google.com/store/apps/details?id=com.devbits.visualalgo" target="_blank" rel="noopener"><span class="i">12</span><div class="ap"><img src="https://play-lh.googleusercontent.com/4V8H5F0LfHsgdd1f2OvzGWNzM9v7nKn6og4mcXkIAksXFqI9qkCLwj__S4R9-BkhCGlYOChEAUaa374rRD7nJfU=s128-rw" alt="" width="56" height="56" loading="lazy" onerror="this.style.visibility='hidden'"><div><h3>VisualAlgo</h3><div class="sub">DSA &amp; Algorithms</div></div></div><p>Master 33+ algorithms and data structures with visual traces and an on-device IDE.</p><span class="go">Google Play <b>→</b></span></a>
+    <a class="row lk rv" data-cat="games" href="https://play.google.com/store/apps/details?id=com.devbits.arrowpuzzle" target="_blank" rel="noopener"><span class="i">13</span><div class="ap"><img src="https://play-lh.googleusercontent.com/Cjp5x3ip-uSIFm1b5wA-6xnDw0aHY5-3hsGWdxG_DBvw6n-NGqe6nX4RB23Jw4Jew4QU3zFEdEot71oq84RG0Q=s128-rw" alt="" width="56" height="56" loading="lazy" onerror="this.style.visibility='hidden'"><div><h3>Arrow Escape</h3><div class="sub">Logic Puzzle</div></div></div><p>Tap the arrows in the right order to clear the maze. 100 levels, hints, offline.</p><span class="go">Google Play <b>→</b></span></a>
+    <a class="row lk rv" data-cat="ai" href="https://play.google.com/store/apps/details?id=com.devbits.learnenglish" target="_blank" rel="noopener"><span class="i">14</span><div class="ap"><img src="https://play-lh.googleusercontent.com/F7U6y8CQ5_gLJxzdgKePx6Rf0DhXCiiyal-m22auaG6mvrVXg37gGzMTbLal8Vue1AEuuPmAwhH0iX2aYesusg=s128-rw" alt="" width="56" height="56" loading="lazy" onerror="this.style.visibility='hidden'"><div><h3>Learn English</h3><div class="sub">Speak &amp; Listen</div></div></div><p>Master English vocabulary, grammar and daily conversations with ease.</p><span class="go">Google Play <b>→</b></span></a>
+    <a class="row lk rv" data-cat="games" href="https://play.google.com/store/apps/details?id=com.azhargames.shadowflight" target="_blank" rel="noopener"><span class="i">15</span><div class="ap"><img src="https://play-lh.googleusercontent.com/GhLCWFnJ0ol5tSSG3jIl6Fqw56WBisZubWgmWshygPgjb0pcPZ6fuZ8nmtUq5egVl9cyBJ9VikgOU4opGxTv6A=s128-rw" alt="" width="56" height="56" loading="lazy" onerror="this.style.visibility='hidden'"><div><h3>Shadow Flight</h3><div class="sub">Tap &amp; Fly Game</div></div></div><p>One-tap arcade flying game. Dodge shadow pillars and beat your high score.</p><span class="go">Google Play <b>→</b></span></a>
+    <a class="row lk rv" data-cat="tools" href="https://play.google.com/store/apps/details?id=com.azhar.devicestats" target="_blank" rel="noopener"><span class="i">16</span><div class="ap"><img src="https://play-lh.googleusercontent.com/bajXmLPp9CTCUxw2uBBfaRNdcnqd17377HHYUAlbptX46AkMqkRSNFy2KirtCNnhIfnlYGm97D3kcifb6ga_=s128-rw" alt="" width="56" height="56" loading="lazy" onerror="this.style.visibility='hidden'"><div><h3>Device Info</h3><div class="sub">CPU &amp; Phone Stats</div></div></div><p>Phone hardware info: live CPU speed, battery health, GPU, RAM, display and sensors.</p><span class="go">Google Play <b>→</b></span></a>
+    <a class="row lk rv" data-cat="well" href="https://play.google.com/store/apps/details?id=com.devbits.fastzen" target="_blank" rel="noopener"><span class="i">17</span><div class="ap"><img src="https://play-lh.googleusercontent.com/YyuAyHM-MjYzi5sSDmMBOFw5SU0c1YQuzUKqmw1_B3d7-F46oMQfRn_m_wylpoQ3PpddStyYp4G0OcxU7Tgi=s128-rw" alt="" width="56" height="56" loading="lazy" onerror="this.style.visibility='hidden'"><div><h3>FastZen</h3><div class="sub">Intermittent Fasting</div></div></div><p>Mindful intermittent fasting, cellular metabolic stages and circadian rhythms.</p><span class="go">Google Play <b>→</b></span></a>
+    <a class="row lk rv" data-cat="life" href="https://play.google.com/store/apps/details?id=com.delhimetro.ai" target="_blank" rel="noopener"><span class="i">18</span><div class="ap"><img src="https://play-lh.googleusercontent.com/Hy8kSn-cwjUAblUZi2WbRit0vrXvoeKeTJzRH9traBdQw5gUURni7nCciv0Ab2c7piSKl6mgO2hZNvgF9Wop=s128-rw" alt="" width="56" height="56" loading="lazy" onerror="this.style.visibility='hidden'"><div><h3>Delhi Metro</h3><div class="sub">Route, Fare &amp; Map</div></div></div><p>Offline Delhi Metro route, fare and map. Live tracking, ETAs, nearby stations.</p><span class="go">Google Play <b>→</b></span></a>
+    <a class="row lk rv" data-cat="life" href="https://play.google.com/store/apps/details?id=com.azhar.ummah" target="_blank" rel="noopener"><span class="i">19</span><div class="ap"><img src="https://play-lh.googleusercontent.com/nHZaqp4f7_BtPj8s1h26MalweMxaSH61eznsiyn3Y73jrOmZufTm9banp7htk94WMmh4C0mz78LmtL3L-6yNKg=s128-rw" alt="" width="56" height="56" loading="lazy" onerror="this.style.visibility='hidden'"><div><h3>Ummah</h3><div class="sub">Quran &amp; Prayer Times</div></div></div><p>Accurate prayer times, azan, qibla compass, Holy Quran, duas and salah tracker.</p><span class="go">Google Play <b>→</b></span></a>
+    <a class="row lk rv" data-cat="ai" href="https://github.com/AzharCodeWizard/AILLMGallery" target="_blank" rel="noopener"><span class="i">20</span><div class="ap"><div><h3>AI LLM Gallery</h3><div class="sub">Open source</div></div></div><p>Run and compare on-device language models from a single gallery app.</p><span class="go">GitHub <b>→</b></span></a>
   </div>
 </div></section>
 
 <section id="stack"><div class="wrap">
-  <div class="sh"><span class="lab">05 / Stack</span><h2>My <em>dependencies.</em></h2></div>
-  <div class="gradle rv">
-    <div class="bar2"><span>build.gradle.kts</span><span>sync OK ✓</span></div>
-<pre><span class="kw">plugins</span> {
-  <span class="fn">kotlin</span>(<span class="st">"android"</span>)  <span class="fn">kotlin</span>(<span class="st">"multiplatform"</span>)
-}
-<span class="cm">// languages</span>
-<span class="kw">languages</span> {
-  <span class="fn">use</span>(<span class="st">"Kotlin"</span>)  <span class="fn">use</span>(<span class="st">"Java"</span>)
-  <span class="fn">use</span>(<span class="st">"C/C++ (JNI, NDK)"</span>)  <span class="fn">use</span>(<span class="st">"TypeScript"</span>)
-}
-<span class="cm">// architecture</span>
-<span class="kw">architecture</span> {
-  <span class="fn">use</span>(<span class="st">"MVVM"</span>)  <span class="fn">use</span>(<span class="st">"Clean Architecture"</span>)
-  <span class="fn">use</span>(<span class="st">"Multi-module Gradle"</span>)
-  <span class="fn">use</span>(<span class="st">"SDK (.aar) design"</span>)  <span class="fn">use</span>(<span class="st">"API versioning"</span>)
-}</pre>
-<pre><span class="kw">dependencies</span> {
-  <span class="fn">implementation</span>(<span class="st">"Jetpack Compose"</span>)
-  <span class="fn">implementation</span>(<span class="st">"Coroutines &amp; Flow"</span>)
-  <span class="fn">implementation</span>(<span class="st">"Navigation"</span>)  <span class="fn">implementation</span>(<span class="st">"Room"</span>)
-  <span class="fn">implementation</span>(<span class="st">"CameraX"</span>)  <span class="fn">implementation</span>(<span class="st">"Media3"</span>)
-  <span class="fn">implementation</span>(<span class="st">"WorkManager"</span>)  <span class="fn">implementation</span>(<span class="st">"Hilt"</span>)
-  <span class="fn">implementation</span>(<span class="st">"Retrofit / OkHttp"</span>)
-  <span class="fn">implementation</span>(<span class="st">"Kotlin Multiplatform"</span>)
-}
-<span class="cm">// platform</span>
-<span class="kw">platform</span> {
-  <span class="fn">target</span>(<span class="st">"Android 14 / 15 / 16"</span>)  <span class="fn">support</span>(<span class="st">"16KB page size"</span>)
-  <span class="fn">use</span>(<span class="st">"Edge-to-edge"</span>)  <span class="fn">use</span>(<span class="st">"AGP"</span>)  <span class="fn">use</span>(<span class="st">"KSP"</span>)  <span class="fn">use</span>(<span class="st">"R8"</span>)
-}</pre>
-<pre><span class="kw">security</span> {
-  <span class="fn">use</span>(<span class="st">"Play Integrity"</span>)
-  <span class="fn">use</span>(<span class="st">"Anti-tamper"</span>)  <span class="fn">follow</span>(<span class="st">"OWASP Mobile Top 10"</span>)
-  <span class="fn">fix</span>(<span class="st">"SAST / SCA"</span>)
-}</pre>
-<pre><span class="kw">quality</span> {
-  <span class="fn">use</span>(<span class="st">"Jenkins"</span>)  <span class="fn">use</span>(<span class="st">"Fastlane"</span>)  <span class="fn">use</span>(<span class="st">"Crashlytics"</span>)
-  <span class="fn">use</span>(<span class="st">"Perfetto"</span>)  <span class="fn">use</span>(<span class="st">"Dynatrace"</span>)  <span class="fn">triage</span>(<span class="st">"ANRs"</span>)
-  <span class="fn">practice</span>(<span class="st">"Mentoring"</span>)
-}</pre>
+  <div class="sh"><span class="lab">06 / Stack</span><h2>The <em>toolbox.</em></h2></div>
+  <div class="core rv"><span class="lab">Daily drivers</span><div class="coreline"><span>Kotlin</span><i>/</i><span>Jetpack Compose</span><i>/</i><span>Coroutines &amp; Flow</span><i>/</i><span>KMP</span><i>/</i><span>Android SDKs</span></div></div>
+  <div class="scgrid">
+    <div class="sc rv" style="--dl:0.00s"><div class="sc-h"><span class="lab">01</span><span class="cnt">6 skills</span></div><h3>Languages</h3><div class="chips"><span>Kotlin</span><span>Java</span><span>C / C++ (JNI, NDK)</span><span>TypeScript</span><span>SQL</span><span>Bash</span></div></div>
+    <div class="sc rv" style="--dl:0.06s"><div class="sc-h"><span class="lab">02</span><span class="cnt">12 skills</span></div><h3>Android</h3><div class="chips"><span>Jetpack Compose</span><span>Coroutines &amp; Flow</span><span>Navigation</span><span>Room</span><span>CameraX</span><span>Insets / Edge-to-Edge</span><span>Startup</span><span>Retrofit / OkHttp</span><span>MVVM</span><span>Clean Architecture</span><span>Media3 / ExoPlayer</span><span>Kotlin Multiplatform</span></div></div>
+    <div class="sc rv" style="--dl:0.12s"><div class="sc-h"><span class="lab">03</span><span class="cnt">7 skills</span></div><h3>Platform &amp; SDKs</h3><div class="chips"><span>Binary SDK (.aar) design</span><span>Public APIs &amp; versioning</span><span>Android 14 / 15 / 16 compliance</span><span>16KB page alignment</span><span>AGP</span><span>KSP</span><span>R8 / ProGuard</span></div></div>
+    <div class="sc rv" style="--dl:0.00s"><div class="sc-h"><span class="lab">04</span><span class="cnt">6 skills</span></div><h3>Security</h3><div class="chips"><span>Talsec RASP+</span><span>Google Play Integrity</span><span>Anti-tamper</span><span>Anti-hooking</span><span>OWASP Mobile Top 10</span><span>SAST remediation</span></div></div>
+    <div class="sc rv" style="--dl:0.06s"><div class="sc-h"><span class="lab">05</span><span class="cnt">8 skills</span></div><h3>Quality &amp; delivery</h3><div class="chips"><span>Firebase Crashlytics</span><span>Dynatrace</span><span>Perfetto</span><span>ANR triage</span><span>Jenkins</span><span>BuildPiper</span><span>Fastlane</span><span>Multi-module Gradle</span></div></div>
+    <div class="sc rv" style="--dl:0.12s"><div class="sc-h"><span class="lab">06</span><span class="cnt">5 skills</span></div><h3>AI</h3><div class="chips"><span>On-device ML &amp; biometrics</span><span>On-device LLMs</span><span>Claude Code</span><span>Cursor</span><span>GitHub Copilot</span></div></div>
+    </div>
+  <div class="more">
+    <div class="mc rv"><h3>What my apps are built on</h3><div class="chips"><span>Offline-first</span><span>On-device AI &amp; LLMs</span><span>OCR &amp; document scanning</span><span>Camera &amp; GPS</span><span>Music &amp; video playback</span><span>MIDI &amp; audio</span><span>Reminders &amp; background work</span><span>Light &amp; dark themes</span></div></div>
+    <div class="mc rv" style="--dl:.06s"><h3>Leadership</h3><div class="chips"><span>Architecture decisions</span><span>Design reviews</span><span>Code reviews</span><span>Mentoring</span><span>RFCs</span><span>Release ownership</span></div></div>
   </div>
 </div></section>
 
 <section id="education"><div class="wrap">
-  <div class="sh"><span class="lab">06 / Education</span><h2>Where it <em>started.</em></h2></div>
+  <div class="sh"><span class="lab">07 / Education</span><h2>Where it <em>started.</em></h2></div>
   <div class="edu">
     <div class="card g rv"><span class="lab">Degree · Varanasi, India</span><div class="yr">2019</div><div class="push"><h3>B.Tech, Computer Science and Communication Engineering</h3><p>Kashi Institute of Technology, affiliated to AKTU.</p></div></div>
     <div class="card rv" style="--dl:.08s"><span class="lab">Certification · Jan 2024</span><div class="push"><h3>Mastering Kotlin Coroutines</h3><p>Educative course certificate. Also passed LinkedIn Skill Assessments in Java, OOP, XML, C and MySQL.</p></div></div>
@@ -336,15 +364,22 @@ footer{padding-block:22px;display:flex;justify-content:space-between;gap:14px;fl
 </div></section>
 
 <section id="writing"><div class="wrap">
-  <div class="sh"><span class="lab">07 / Writing</span><h2>Notes from <em>the trenches.</em></h2></div>
+  <div class="sh"><span class="lab">08 / Writing</span><h2>Notes from <em>the trenches.</em></h2></div>
   <a class="write rv" href="https://medium.com/@iam_azhar" target="_blank" rel="noopener">
     <div><h3>Read my articles on Medium</h3><p>Write-ups on Android, Kotlin and the things I learn while shipping.</p></div>
     <span class="arrow" aria-hidden="true">↗</span>
   </a>
+
+  <div class="more">
+    <div class="mc rv"><h3>What my apps are built on</h3><div class="chips"><span>Offline-first</span><span>On-device AI &amp; LLMs</span><span>OCR &amp; document scanning</span><span>Camera &amp; GPS</span><span>Music &amp; video playback</span><span>MIDI &amp; audio</span><span>Reminders &amp; background work</span><span>Light &amp; dark themes</span></div></div>
+    <div class="mc rv" style="--dl:.06s"><h3>AI-assisted development</h3><div class="chips"><span>Claude Code</span><span>Cursor</span><span>GitHub Copilot</span><span>Reviewed &amp; tested by me</span></div></div>
+    <div class="mc rv"><h3>Leadership</h3><div class="chips"><span>Architecture decisions</span><span>Design reviews</span><span>Code reviews</span><span>Mentoring</span><span>RFCs</span><span>Release ownership</span></div></div>
+    <div class="mc rv" style="--dl:.06s"><h3>Platform &amp; delivery</h3><div class="chips"><span>Android 14 / 15 / 16 migrations</span><span>16KB page size</span><span>Edge-to-edge</span><span>Jenkins</span><span>BuildPiper</span><span>Fastlane</span><span>SQL</span><span>Bash</span></div></div>
+  </div>
 </div></section>
 
 <section class="end" id="contact"><div class="wrap">
-  <div class="sh"><span class="lab">08 / Contact</span><h2>Open to <em>Senior, Staff and Lead</em> Android roles.</h2></div>
+  <div class="sh"><span class="lab">09 / Contact</span><h2>Open to <em>Senior, Staff and Lead</em> Android roles.</h2></div>
   <div class="big rv"><span>Let’s ship</span><span class="o">something.</span></div>
   <div class="mailrow">
     <a class="mail" href="mailto:azhar17@live.com">azhar17@live.com</a>
@@ -375,9 +410,13 @@ addEventListener('scroll',()=>{let c=-1;secs.forEach((s,i)=>{if(s&&s.getBounding
 // IST clock
 const clk=document.getElementById('clock');
 const tick=()=>{clk.textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'})+' IST'};tick();setInterval(tick,30000);
+// app filters
+document.querySelectorAll('.fc').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.fc').forEach(x=>x.classList.toggle('on',x===b));
+ document.querySelectorAll('.rows .row').forEach(r=>{r.hidden=!(b.dataset.f==='all'||r.dataset.cat===b.dataset.f);r.classList.add('in')})}));
 // logcat
 const L=[
-['I','PlayConsole','14 apps live on Google Play'],
+['I','PlayConsole','19 apps live on Google Play'],
 ['W','Migration','page size 4096 → 16384, repacking native libs'],
 ['I','Gradle','BUILD SUCCESSFUL, targetSdk 36'],
 ['I','Compose','recomposition count: 0 (skippable)'],
